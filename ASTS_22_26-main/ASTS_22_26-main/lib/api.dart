@@ -13,7 +13,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
   List<dynamic> dataProduk = [];
   bool isLoading = true;
 
-  // Fungsi untuk mengambil data dari API
+  
   Future<void> ambilData() async {
     try {
       var response = await http.get(Uri.parse('https://dummyjson.com/products'));
@@ -22,7 +22,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
         var hasil = jsonDecode(response.body);
         setState(() {
           dataProduk = hasil['products'];
-          isLoading = false; // Matikan loading jika data berhasil didapat
+          isLoading = false; 
         });
       } else {
         throw Exception("Gagal mengambil data dari server");
@@ -54,7 +54,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
         centerTitle: true,
         elevation: 2,
       ),
-      // Jika loading true, tampilkan animasi muter. Jika false, tampilkan data.
+      
       body: isLoading
           ? const Center(child: CircularProgressIndicator())
           : GridView.builder(
@@ -64,11 +64,11 @@ class _ProductListScreenState extends State<ProductListScreen> {
                 crossAxisCount: 2,
                 crossAxisSpacing: 12,
                 mainAxisSpacing: 12,
-                childAspectRatio: 0.65, // Mengatur rasio tinggi/lebar kotak produk
+                childAspectRatio: 0.65, 
               ),
-              itemCount: dataProduk.length, // Sesuai jumlah data dari internet
+              itemCount: dataProduk.length, 
               itemBuilder: (context, index) {
-                var produk = dataProduk[index]; // Ambil data per index
+                var produk = dataProduk[index]; 
                 
                 return Card(
                   elevation: 4,
@@ -117,7 +117,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              "\$ ${produk['price']}", // API aslinya menggunakan USD
+                              "\$ ${produk['price']}", 
                               style: const TextStyle(
                                 color: Colors.green,
                                 fontWeight: FontWeight.bold,
